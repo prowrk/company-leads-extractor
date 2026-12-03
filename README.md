@@ -1,52 +1,89 @@
 # Company Leads Extractor
 
-A Python-based company research and business-data automation system for discovering company websites, identifying publicly listed professional decision-makers, extracting business contact information, enriching company records, and exporting structured research data.
+**Python Developer | Automation Engineer | Backend & Web Data Systems**
 
-## Overview
+A Python-powered business research and data automation system designed to discover companies, identify publicly listed professional decision-makers, extract business contact information, enrich company records, and organize research data in a structured database.
 
-The system organizes company research into a searchable SQLite database. Its primary objectives are to identify:
+[View Repository](https://github.com/prowrk/company-leads-extractor)
+
+## Project Overview
+
+Company Leads Extractor automates parts of the company research process by collecting and organizing publicly available business information.
+
+Its primary objective is to help identify:
 
 - Companies and their official websites.
-- Named decision-makers and publicly listed job titles.
-- Departments such as leadership, procurement, operations, and manufacturing.
+- Named company decision-makers and their professional job titles.
+- Relevant departments, including leadership, procurement, operations, and manufacturing.
 - Publicly listed professional business email addresses and telephone numbers.
 - Additional company information from supported public data providers.
 
-The project prioritizes company-published and professional business information. It does not intentionally generate guessed personal email addresses.
+The system stores research results in a searchable SQLite database, helping organize company information and reduce repetitive manual research.
 
-## Features
+## Key Features
 
-- Company discovery through Serper and Brave integrations.
-- URL normalization, validation, and domain filtering.
+### Company Discovery
+- Company website discovery through Serper and Brave integrations.
+- Search URL normalization and validation.
+- Domain filtering and duplicate prevention.
+- Configurable mock discovery for development and testing.
+
+### Decision-Maker Extraction
 - Multi-page company website crawling.
-- Extraction of names, job titles, departments, emails, and telephone numbers.
-- HTML profile and JSON-LD Person extraction.
-- Company enrichment through Wikidata, SEC EDGAR, Companies House, GLEIF, and U.S. Census data.
-- SQLite storage and duplicate prevention.
-- Scan task tracking, recovery, and resumption.
+- Extraction of publicly listed names and job titles.
+- Department classification.
+- Professional email and telephone number extraction.
+- HTML profile and JSON-LD Person data extraction.
+
+### Company Data Enrichment
+
+Supported data sources include:
+
+- Wikidata
+- SEC EDGAR
+- Companies House
+- GLEIF
+- U.S. Census business statistics
+
+### Backend and Data Management
+- SQLite database storage.
+- Duplicate prevention.
+- Scan task tracking and recovery.
+- Interrupted scan resumption.
 - Database backup support.
 - CSV and Excel exports.
-- Mock discovery mode for safer development and testing.
 
-## Technology
+## Technology Stack
 
-- Python
-- SQLite
-- Requests
-- Beautiful Soup
-- OpenPyXL
-- python-dotenv
-- phonenumbers
-- unittest
+| Area | Technologies |
+|---|---|
+| Programming | Python |
+| Database | SQLite |
+| Web extraction | Requests, Beautiful Soup |
+| Data processing | OpenPyXL |
+| Configuration | python-dotenv |
+| Phone processing | phonenumbers |
+| Testing | unittest |
+| External data | Public APIs and data providers |
+
+## System Workflow
+
+1. **Discovery:** Generate company research queries and discover relevant websites.
+2. **Validation:** Normalize URLs and filter unsuitable domains.
+3. **Crawling:** Visit relevant company website pages.
+4. **Extraction:** Identify publicly listed professional contacts and company information.
+5. **Enrichment:** Retrieve additional company information from supported providers.
+6. **Storage:** Organize records in SQLite.
+7. **Export:** Produce structured CSV and Excel reports.
 
 ## Installation
 
 Clone the repository:
 
-    git clone YOUR_GITHUB_REPOSITORY_URL
+    git clone https://github.com/prowrk/company-leads-extractor.git
     cd company-leads-extractor
 
-Create and activate a virtual environment:
+Create a virtual environment:
 
     python3 -m venv .venv
     source .venv/bin/activate
@@ -60,35 +97,52 @@ Create your local configuration:
 
     cp .env.example .env
 
-Edit `.env` locally if you need provider credentials. Never commit this file or publish API keys.
+Edit `.env` locally if provider credentials are required.
 
-## Configuration and safety
+**Never commit `.env` or publish API keys.**
 
-The recommended development settings are:
+## Configuration and Safety
+
+The recommended development configuration is:
 
     DISCOVERY_MODE=mock
     LIVE_API_APPROVED=false
     COMPANY_ENRICHMENT_ENABLED=true
 
-Live discovery requires explicit configuration and approval. Review provider requirements, rate limits, and possible costs before enabling it. Keep mock mode enabled for routine development and testing.
+Mock mode is the default for safer development and testing.
 
-## Running the application
+Live discovery requires explicit configuration and approval. Before enabling external API integrations, review provider terms, rate limits, usage restrictions, and possible costs.
+
+## Running the Application
 
 Start the command-line interface:
 
     python scan_cli.py
 
-The menu supports scan status, recovery, resumption, safe completion, new scans, and data exports.
+The CLI supports:
 
-## Company enrichment
+- Viewing scan status.
+- Recovering interrupted scans.
+- Resuming paused scans.
+- Safely completing scans.
+- Creating new scans.
+- Exporting company and contact records.
 
-Preview enrichment without applying changes:
+## Company Enrichment
+
+Preview enrichment without applying database changes:
 
     python company_enrichment.py --provider both --limit 10
 
-Supported providers include `wikidata`, `sec`, `companies_house`, `gleif`, and `both`.
+Supported providers:
 
-Apply changes only when explicitly intended:
+    wikidata
+    sec
+    companies_house
+    gleif
+    both
+
+Apply enrichment changes explicitly:
 
     python company_enrichment.py --provider both --limit 10 --apply
 
@@ -96,28 +150,45 @@ Retrieve U.S. Census business statistics:
 
     python company_enrichment.py --census
 
-## Testing
+## Automated Testing
 
-Run the automated tests:
+Run the test suite:
 
     python -m unittest discover -s tests -v
 
-The current development checkpoint passed 49 tests using Python's built-in unittest framework.
+The latest recorded development checkpoint passed **49 automated tests** using Python's built-in unittest framework.
 
-## Data protection and responsible use
+Tests cover areas including:
 
-- Use company-published and professional business information.
+- Company discovery.
+- Website crawling and extraction.
+- Data storage.
+- Company enrichment.
+- Scan management and recovery.
+- Export functionality.
+- Backup management.
+
+## Responsible Data Use
+
+This project is designed around publicly available professional business information.
+
+Its operating principles include:
+
+- Prioritize company-published and professional business contact information.
+- Do not intentionally generate guessed personal email addresses.
 - Respect website terms, access restrictions, and applicable privacy laws.
-- Do not use guessed personal contact information.
-- Keep API credentials and private configuration outside version control.
-- Use mock mode for development and automated testing.
+- Protect API credentials and local database files.
+- Use mock mode during development and testing.
 - Obtain explicit approval before enabling live API usage.
-- Protect local databases and generated exports.
 
-## Development status
+## Development Status
 
-This is an actively developed project. The current recorded test checkpoint is 49 passing tests. Live integrations and production deployment should be independently verified before operational use.
+Company Leads Extractor is an actively developed Python automation project.
 
-## Focus areas
+The repository includes its application modules, test suite, sample website fixtures, configuration template, and documentation.
 
-Python Development · Automation Engineering · Backend Systems · Web Data Extraction · Database Management · API Integration
+Live integrations and production deployment require independent verification.
+
+## Professional Focus
+
+**Python Development · Automation Engineering · Backend Systems · Web Data Extraction · Database Management · API Integration · Business Research Automation**
