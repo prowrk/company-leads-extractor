@@ -1,0 +1,45 @@
+# Secrets and environment configuration
+.env
+.env.*
+!.env.example
+
+# Python environments and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Databases and database journals
+data/*.db
+data/*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+
+# Generated discovery data
+data/discovered_urls.txt
+
+# Logs and exports
+logs/
+exports/
+*.log
+
+# Backups and temporary files
+backups/
+*.bak
+*.tmp
+
+# Local IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local generated files and integration backups
+generated_keywords.txt
+*.integration-backup
+.gitignore.backup.*
+
+# Historical pre-edit backup copies
+*.before_*

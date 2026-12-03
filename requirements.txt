@@ -1,0 +1,5 @@
+beautifulsoup4
+openpyxl
+phonenumbers
+python-dotenv
+requests
