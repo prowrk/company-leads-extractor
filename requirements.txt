@@ -3,3 +3,5 @@ openpyxl
 phonenumbers
 python-dotenv
 requests
+
+lxml>=5.0
